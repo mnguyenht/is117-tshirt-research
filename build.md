@@ -2,7 +2,7 @@
 
 Step 3 of the T-shirt record. It builds both approaches from the [Plan](./plan) and tries the same purchase in each.
 
-**Status, 2026-12-03:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Provisional launch choice: A (the learner's). Still pending: the classmate test.
+**Status, 2026-12-03:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Classmate test done ([#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7)). Launch choice: A (the learner's).
 
 **Tracked in:** [Build A/B issue #16](https://github.com/mnguyenht/is117-brand-assignment/issues/16), with one issue per piece: [#11 version B](https://github.com/mnguyenht/is117-brand-assignment/issues/11) · [#12 fit guide](https://github.com/mnguyenht/is117-brand-assignment/issues/12) · [#13 guest checkout](https://github.com/mnguyenht/is117-brand-assignment/issues/13) · [#14 order history](https://github.com/mnguyenht/is117-brand-assignment/issues/14) · [#15 help page](https://github.com/mnguyenht/is117-brand-assignment/issues/15).
 
@@ -34,12 +34,14 @@ Run by Claude (AI) in a local Chromium preview of the offline demo, 2026-12-03, 
 | A | Add to bag with no size | "Please pick a shirt size."; bag stays at 0 | As expected |
 | A | Size and quantity: M × 2 and XL × 1 | $45.00 in the bag, checkout and review | $45.00 in all three (XL was picked by mistake for L; same price) |
 | A | Guest checkout with the email empty | Email named in the error; no order saved | "Please enter your email.", focus moves to Email, 0 orders saved |
+| A | Email `alex@example` (browser test, added after [#9](https://github.com/mnguyenht/is117-tshirt-research/issues/9)) | Error; no order saved | "Please enter a valid email, like alex@example.test.", 0 saved |
+| A | Quantity 0 or 11. A has no quantity box: each Add to demo bag adds one (browser test) | 11 taps on S stop at 10 | Bag stays at 10: "Your bag is full: up to 10 of a size and 20 shirts in total." A quantity of 0 cannot be entered |
 | A | Full demo order, then reload | Reference and total; both in history after reload | Reference `92607301`, $45.00; listed in "Demo order history." after reload |
 | B | Place order with no size | Error; nothing saved | "Please pick a shirt size.", 0 saved |
 | B | Quantity 0, then 11 | Error; nothing saved | "Choose a quantity from 1 to 10." both times, 0 saved |
 | B | Email `alex@example` | Error | "Please enter a valid email, like alex@example.test." |
 | B | M × 2 with fake information, then reload | $30.00 and a reference; both in history after reload | Reference `806B64A2`, $30.00; listed in the shared order history after reload. The email was not saved |
-| Both | `npm run check` | Format, lint, unit and browser tests pass | Passed: 44 of 44 unit and server tests, 66 of 66 browser tests in Chromium, including axe scans and a 375 px overflow check on every store page. Axe finds common accessibility problems; it is not a full accessibility review |
+| Both | `npm run check` | Format, lint, unit and browser tests pass | Passed: 44 of 44 unit and server tests, 68 of 68 browser tests in Chromium (last run after the classmate-test change), including axe scans and a 375 px overflow check on every store page. Axe finds common accessibility problems; it is not a full accessibility review |
 
 ## Same purchase, both versions
 
@@ -48,7 +50,7 @@ Counted from the built flow, from landing to the confirmation, for one shirt in 
 | | A: One shelf | B: The receipt |
 | --- | --- | --- |
 | Pages | 4: shop, shipping, review, done | 1 |
-| Taps | 5: size, Add to demo bag, Check out, Continue to payment, Place demo order | 2: size, Place demo order |
+| Taps | 5: size, Add to demo bag, Check out, Review order (was Continue to payment), Place demo order | 2: size, Place demo order |
 
 Fewer taps do not prove B is easier: the classmate test below is the real check.
 
@@ -65,7 +67,19 @@ Opening B in the same browser showed A's order in its Order history link, so bot
 
 ## Classmate test
 
-Not done yet. A classmate tries buying the same shirt in both versions without coaching. Record where they hesitated in each.
+A classmate bought one M shirt in each published version with fake information and wrote it up in [#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7). It is their written report: the learner did not watch the attempt.
+
+| | A: One shelf | B: The receipt |
+| --- | --- | --- |
+| Finished? | Yes, $15.00 for 1 × M (no reference given) | Yes, reference `14955BA6`, $15.00 for 1 × M |
+| Hesitated | A slight pause at Continue to payment: they expected a card screen, but none is charged | None reported: the running total updated as soon as they picked M |
+| After reload | Order in the shared history | Same reference and total in the shared history |
+
+**Preferred:** B, "noticeably faster and clearer" than four pages.
+
+**Changed because of it:** the shipping button now says **Review order**, not Continue to payment, since the next page only shows the order. The four checkout browser tests were renamed first and failed until the button changed.
+
+Two more peer issues followed: [#8](https://github.com/mnguyenht/is117-tshirt-research/issues/8) (tie the launch reason to Alex) and [#9](https://github.com/mnguyenht/is117-tshirt-research/issues/9) (the same invalid-entry checks on A; now in the Checks table).
 
 ## Change from the learner's own review
 
@@ -80,7 +94,12 @@ Two browser tests cover them, both seen failing first.
 
 ## Launch choice
 
-**Provisional: A, One shelf** (learner's choice, 2026-12-03). Reason, learner's words: "A seems perfectly fine because we iterated on this a lot already." Chosen before the classmate test; the reason is about how far A has been refined, and how A serves Alex better than B is not stated yet. To revisit after the classmate test.
+**A, One shelf** (learner's choice, 2026-12-03). The learner's first reason, before the classmate test: "A seems perfectly fine because we iterated on this a lot already."
+
+The classmate preferred B ([#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7)) and asked for a reason tied to Alex ([#8](https://github.com/mnguyenht/is117-tshirt-research/issues/8)). The learner kept A for two reasons the AI drafted and the learner adopted:
+
+- **Alex sees the exact total before paying.** A's separate review page shows the total, and that nothing is charged, before the order is placed. For a budget shopper that check is worth more than three saved taps.
+- **Several sizes in one bag.** A's bag holds mixed sizes in one order (an M and an L, say), so Alex can buy for two people at once. B takes one size per order.
 
 ## AI use
 
