@@ -71,6 +71,13 @@ Not done yet. A classmate tries buying the same shirt in both versions without c
 
 After trying the versions, the learner found that on A's review step the place-order button sat below the fold, so a shopper had to scroll to find it: "it's kind of misleading." The button and its "Nothing is charged" note now come first, under "Almost there.", with the order and address below. The line under the title changed from "Check your order, then place it below." to "Check your order, then place it." A new browser test checks the button is fully on screen without scrolling at 375 × 667 and 1280 × 720 with three sizes in the bag. It failed before the change (button bottom at 1151 px on a 667 px screen) and passes after. Tracked in [#16](https://github.com/mnguyenht/is117-brand-assignment/issues/16).
 
+Two motion changes followed, both from the learner ("I think it looks kind of off"; the headline "is missing an animation"):
+
+- **The box-opening intro is gone.** The kraft flaps that covered the first page of each visit no longer play.
+- **The headline's label-tape wipe is visible.** It was hidden: on the first page by the box flaps, and on every page by a fade of the whole heading at the same moment. The heading no longer fades, so each strip of tape wipes in left to right on its own (120 ms delay, 280 ms). On B, the receipt card still rises in under the start of the wipe.
+
+Two browser tests cover them, both seen failing first.
+
 ## Launch choice
 
 **Provisional: A, One shelf** (learner's choice, 2026-12-03). Reason, learner's words: "A seems perfectly fine because we iterated on this a lot already." Chosen before the classmate test; the reason is about how far A has been refined, and how A serves Alex better than B is not stated yet. To revisit after the classmate test.
