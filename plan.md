@@ -4,6 +4,8 @@ Step 2 of the T-shirt record. It builds on the [Research](./) page and the brand
 
 **Status, 2026-11-17:** AI draft from the research, SPEC.md and the store's code. The learner's own decisions are marked, including the approach choice (A). Still open: a classmate's review of one story.
 
+**Update, 2026-12-03:** in Build, orders are saved in browser storage instead of SQLite, so both versions work on GitHub Pages. See [Build](./build).
+
 **Goal:** Alex picks a size, sees one honest total and finishes a demo order without a sales pitch or fine print. The order is saved in SQLite and is still there after a restart.
 
 ## Brand brief, carried forward

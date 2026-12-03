@@ -12,6 +12,7 @@ export default defineConfig({
     nav: [
       { text: "Research", link: "/" },
       { text: "Plan", link: "/plan" },
+      { text: "Build", link: "/build" },
     ],
     outline: { level: 2, label: "On This Page" },
     socialLinks: [
