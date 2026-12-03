@@ -5,3 +5,18 @@
 *::-webkit-scrollbar {
   display: none;
 }
+
+/* Build page: versions A and B side by side, stacked on narrow screens. */
+.ab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ab-grid .custom-block {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .ab-grid {
+    grid-template-columns: 1fr;
+  }
+}

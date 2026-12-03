@@ -2,11 +2,33 @@
 
 Step 3 of the T-shirt record. It builds both approaches from the [Plan](./plan) and tries the same purchase in each.
 
+## Try both versions
+
+Same shirt, same $15 demo price. Buy one in size M in each with made-up details: nothing is charged, and orders stay in your browser.
+
+<div class="ab-grid">
+
+::: tip A: One shelf (launch pick)
+A shop page with sizes, fit guide and bag, then Shipping, Review and Done. 4 pages.
+
+**[Open version A](https://mnguyenht.github.io/is117-brand-assignment/)**
+:::
+
+::: info B: The receipt
+One page that reads like a receipt: size, quantity, running total and shipping, then a confirmation stamp. 1 page.
+
+**[Open version B](https://mnguyenht.github.io/is117-brand-assignment/receipt.html)**
+:::
+
+</div>
+
+**Which is better? We launch A.** B is faster: 2 taps to A's 5, and our classmate preferred it. A wins for Alex, the budget shopper: its separate review page shows the exact total before the order is placed, and its bag holds several sizes in one order. Details under [Launch choice](#launch-choice).
+
 **Status, 2026-12-03:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Classmate test done ([#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7)). Launch choice: A (the learner's).
 
 **Tracked in:** [Build A/B issue #16](https://github.com/mnguyenht/is117-brand-assignment/issues/16), with one issue per piece: [#11 version B](https://github.com/mnguyenht/is117-brand-assignment/issues/11) · [#12 fit guide](https://github.com/mnguyenht/is117-brand-assignment/issues/12) · [#13 guest checkout](https://github.com/mnguyenht/is117-brand-assignment/issues/13) · [#14 order history](https://github.com/mnguyenht/is117-brand-assignment/issues/14) · [#15 help page](https://github.com/mnguyenht/is117-brand-assignment/issues/15).
 
-## The two versions
+## How they differ
 
 Both sell the same shirt at the same fictional $15 price, with the same headline, size choices, fit guide, help page and order code. They differ in page order and in where checkout happens.
 
