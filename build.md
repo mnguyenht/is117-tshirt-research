@@ -2,7 +2,7 @@
 
 Step 3 of the T-shirt record. It builds both approaches from the [Plan](./plan) and tries the same purchase in each.
 
-**Status, 2026-12-03:** AI draft. Both versions are built and checked locally. Provisional launch choice: A (the learner's). Still pending: the published links, the live order check and the classmate test.
+**Status, 2026-12-03:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Provisional launch choice: A (the learner's). Still pending: the classmate test.
 
 **Tracked in:** [Build A/B issue #16](https://github.com/mnguyenht/is117-brand-assignment/issues/16), with one issue per piece: [#11 version B](https://github.com/mnguyenht/is117-brand-assignment/issues/11) · [#12 fit guide](https://github.com/mnguyenht/is117-brand-assignment/issues/12) · [#13 guest checkout](https://github.com/mnguyenht/is117-brand-assignment/issues/13) · [#14 order history](https://github.com/mnguyenht/is117-brand-assignment/issues/14) · [#15 help page](https://github.com/mnguyenht/is117-brand-assignment/issues/15).
 
@@ -12,7 +12,7 @@ Both sell the same shirt at the same fictional $15 price, with the same headline
 
 | | A: One shelf | B: The receipt |
 | --- | --- | --- |
-| Live link | <https://mnguyenht.github.io/is117-brand-assignment/> (live once [PR #17](https://github.com/mnguyenht/is117-brand-assignment/pull/17) merges) | <https://mnguyenht.github.io/is117-brand-assignment/receipt.html> (live once PR #17 merges) |
+| Live link | <https://mnguyenht.github.io/is117-brand-assignment/> | <https://mnguyenht.github.io/is117-brand-assignment/receipt.html> |
 | Flow | Shop page (price, sizes, fit guide, bag) → Shipping → Review → Done | One page that reads as a receipt: shirt, price, size, fit guide, quantity, running total, shipping form, then the confirmation stamp |
 | Order history | `order.html`, shared by both versions | Same page |
 
@@ -54,7 +54,14 @@ Fewer taps do not prove B is easier: the classmate test below is the real check.
 
 ## Live order check
 
-Pending: a demo order with fake information on the published site, its reference and total, a reload, and the same order in history.
+Run by Claude (AI) on the published GitHub Pages links on 2026-12-03, after [PR #17](https://github.com/mnguyenht/is117-brand-assignment/pull/17) merged, in one browser with fake information (`Alex Demo`, `alex@example.test`).
+
+| Version | Order | Reference | Total | After reload |
+| --- | --- | --- | --- | --- |
+| A | M × 2 through shop, shipping, review | `EB879326` | $30.00 | Listed in "Demo order history." with the same reference and total. Review step: button on screen without scrolling, no card fields |
+| B | M × 2 on the receipt page | `B2475391` | $30.00 | Listed in the same order history, next to A's order |
+
+Opening B in the same browser showed A's order in its Order history link, so both versions read one history. Orders stay in this browser only: another device or cleared site data will not show them.
 
 ## Classmate test
 
