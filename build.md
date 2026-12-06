@@ -24,7 +24,7 @@ One page that reads like a receipt: size, quantity, running total and shipping, 
 
 **Which is better? We launch A.** B is faster: 2 taps to A's 5, and our classmate preferred it. A wins for Alex, the budget shopper: its separate review page shows the exact total before the order is placed, and its bag holds several sizes in one order. Details under [Launch choice](#launch-choice).
 
-**Status, 2026-12-03:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Classmate test done ([#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7)). Launch choice: A (the learner's).
+**Status, 2026-12-06:** AI draft. Both versions are live on GitHub Pages and passed the live order check. Classmate test done ([#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7)) and retried after the fix ([#10](https://github.com/mnguyenht/is117-tshirt-research/issues/10)); see [Improve](#improve). Launch choice: A (the learner's).
 
 **Tracked in:** [Build A/B issue #16](https://github.com/mnguyenht/is117-brand-assignment/issues/16), with one issue per piece: [#11 version B](https://github.com/mnguyenht/is117-brand-assignment/issues/11) · [#12 fit guide](https://github.com/mnguyenht/is117-brand-assignment/issues/12) · [#13 guest checkout](https://github.com/mnguyenht/is117-brand-assignment/issues/13) · [#14 order history](https://github.com/mnguyenht/is117-brand-assignment/issues/14) · [#15 help page](https://github.com/mnguyenht/is117-brand-assignment/issues/15).
 
@@ -102,6 +102,40 @@ A classmate bought one M shirt in each published version with fake information a
 **Changed because of it:** the shipping button now says **Review order**, not Continue to payment, since the next page only shows the order. The four checkout browser tests were renamed first and failed until the button changed.
 
 Two more peer issues followed: [#8](https://github.com/mnguyenht/is117-tshirt-research/issues/8) (tie the launch reason to Alex) and [#9](https://github.com/mnguyenht/is117-tshirt-research/issues/9) (the same invalid-entry checks on A; now in the Checks table).
+
+## Improve
+
+Review 4 (IS117-007): the classmate's first test, the change it led to, and the same classmate's retry on the launch version.
+
+| | Link |
+| --- | --- |
+| Live version A (launch) | <https://mnguyenht.github.io/is117-brand-assignment/> |
+| Live version B | <https://mnguyenht.github.io/is117-brand-assignment/receipt.html> |
+| Repository | [mnguyenht/is117-brand-assignment](https://github.com/mnguyenht/is117-brand-assignment) |
+| Peer's issue | [#7](https://github.com/mnguyenht/is117-tshirt-research/issues/7), 2026-12-03: a pause at Continue to payment, expecting a card screen |
+| Fix | [PR #19](https://github.com/mnguyenht/is117-brand-assignment/pull/19), merged 2026-12-03: the button now reads **Review order** |
+| Retry | [#10](https://github.com/mnguyenht/is117-tshirt-research/issues/10), 2026-12-06 |
+
+**The retry, in the classmate's written report (#10), on version A:**
+
+- **The offer:** "A white T-shirt is being sold for $15.00."
+- **Order:** size M, quantity 1, total $15.00, reference `FAE33FFA`.
+- **After reload:** the same reference and total were still in the order history.
+- **Review step:** they checked the summary and placed the order, and reported that everything after picking the shirt "works cleanly". No pause at the renamed step this time.
+
+**What the retry raised next:** the page opened on shipping details, so a shopper had to scroll before seeing the shirt and sizes. Claude could not reproduce it on 2026-12-06: at 1280 × 800 and 375 × 812 both versions open on the headline or the shirt. On a 375 px phone, A's price and size choices sit below the first screen. Next step: ask which page and screen size they saw. Open in [#10](https://github.com/mnguyenht/is117-tshirt-research/issues/10).
+
+**Checks after the change** (Claude, 2026-12-06, `npm run check` on the merged code): format and lint pass, 44 of 44 unit and server tests, 68 of 68 browser tests in Chromium. The plan's user stories map to these browser tests:
+
+| Story | Browser test |
+| --- | --- |
+| S1 price, sizes and fit guide | "choosing no size explains the problem and keeps the bag empty", plus the 375 px overflow check on every store page |
+| S2 bag and total | "bag rows have thumbnails and a live checkout total" |
+| S3 demo checkout | "guest email is required and no order is saved" and "guest orders M times 2 and history survives reload" |
+| S4 saved orders | The same reload test. Orders are saved in the browser, not SQLite (see [Changed from the plan](#changed-from-the-plan)) |
+| S5 help | "help is reachable from shop and checkout" |
+
+**Roles swapped:** the learner retried the classmate's store after his fixes and commented on [his issue #32](https://github.com/JivExperimenters/T-Shirt/issues/32#issuecomment-7452614738).
 
 ## Change from the learner's own review
 
